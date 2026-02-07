@@ -382,11 +382,13 @@ export default {
             return `${formattedSize} ${sizes[i]}`;
         },
         isFileLimitExceeded() {
-            if (this.fileLimit && this.fileLimit <= this.files.length + this.uploadedFileCount && this.focused) {
+            const fileLimitExceeded = this.fileLimit && this.fileLimit <= this.files.length + this.uploadedFileCount;
+
+            if (fileLimitExceeded && this.focused) {
                 this.focused = false;
             }
 
-            return this.fileLimit && this.fileLimit < this.files.length + this.uploadedFileCount;
+            return fileLimitExceeded;
         },
         checkFileLimit() {
             if (this.isFileLimitExceeded()) {
